@@ -1,87 +1,243 @@
 <!DOCTYPE html>
-<html lang='en'>
-
+<html lang="it">
 <head>
-  <meta charset='UTF-8'/>
-  <meta name='viewport'
-    content='width=device-width, initial-scale=1.0, maximum-scale=1.0' />
-  <title>Kejvin Myrtaj</title>
-  <link rel='stylesheet' href='styles.css'/>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Portfolio professionale e Ikigai personale" />
+  <title>Il mio Ikigai | Portfolio</title>
+  <style>
+    :root {
+      /* COLORI MODIFICABILI QUI */
+      --background: #0a1020;
+      --surface: #111a2d;
+      --text: #f5f7fc;
+      --muted: #a6b2c9;
+      --accent: #91b4ff;
+      --love: #e96c88;
+      --skill: #6a9cfa;
+      --world: #55b7a4;
+      --work: #e7b365;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; min-height: 100vh; color: var(--text); font-family: Inter, 'Segoe UI', Arial, sans-serif; background: radial-gradient(circle at 50% 33%, #192a48 0%, var(--background) 60%); }
+    button { font: inherit; }
+    .page { max-width: 1170px; margin: 0 auto; padding: 25px 28px 70px; }
+    header { display: none; justify-content: space-between; align-items: center; gap: 16px; padding-bottom: 26px; border-bottom: 1px solid #ffffff1d; }
+    .brand { font-size: 15px; font-weight: 800; letter-spacing: .16em; }
+    .brand span { color: var(--accent); }
+    nav { display: none; gap: 24px; }
+    nav a { color: var(--muted); text-decoration: none; font-size: 13px; }
+    nav a:hover { color: white; }
+    .hero { max-width: 1170px; margin: 76px auto 10px; text-align: center; }
+    .eyebrow { font-size: 12px; font-weight: 750; letter-spacing: .24em; color: var(--accent); text-transform: uppercase; }
+    h1 { font-size: clamp(38px, 6vw, 70px); line-height: 1.08; letter-spacing: -.05em; margin: 18px 0; }
+    h1 em { font-style: normal; color: var(--accent); }
+    .lead { color: var(--muted); font-size: 17px; line-height: 1.8; max-width: 660px; margin: auto; }
+    .hint { text-align: center; color: var(--muted); font-size: 13px; margin: 35px auto 26px; }
+    .ikigai { position: relative; width: min(100%, 650px); aspect-ratio: 1.14; margin: 0 auto 40px; }
+    .circle { position: absolute; width: 46%; aspect-ratio: 1; border: 1.5px solid; border-radius: 50%; background: color-mix(in srgb, var(--color) 15%, transparent); color: white; cursor: pointer; display: flex; align-items: center; justify-content: center; text-align: center; padding: 24px; transition: transform .3s ease, background .3s ease, box-shadow .3s ease, border-width .3s ease; isolation: isolate; }
+    .circle:hover, .circle:focus-visible { transform: scale(1.07); background: color-mix(in srgb, var(--color) 29%, #172039); box-shadow: 0 0 40px color-mix(in srgb, var(--color) 30%, transparent); border-width: 2px; z-index: 8; outline: none; }
+    .circle:focus-visible { outline: 2px solid white; outline-offset: 4px; }
+    .circle .content { display: flex; align-items: center; flex-direction: column; gap: 9px; max-width: 165px; }
+    .circle .emoji { font-size: 30px; }
+    .circle strong { font-size: clamp(13px, 2.2vw, 17px); line-height: 1.3; }
+    .circle small { font-size: 11px; color: #d6dfef; }
+    .circle.love { --color: var(--love); top: 0; left: 27%; }
+    .circle.skill { --color: var(--skill); top: 26%; right: 0; }
+    .circle.world { --color: var(--world); bottom: 0; left: 27%; }
+    .circle.work { --color: var(--work); top: 26%; left: 0; }
+    .center { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 5; pointer-events: none; border-radius: 50%; width: 118px; height: 118px; background: #0e182b; border: 1px solid #ffffff60; box-shadow: 0 0 24px #0008; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; }
+    .center strong { letter-spacing: .12em; font-size: 16px; }
+    .center span { color: var(--muted); font-size: 10px; }
+    .section { margin-top: 65px; text-align: center; }
+    .section h2 { font-size: 27px; margin-bottom: 8px; }
+    .section p { color: var(--muted); line-height: 1.8; }
+    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 26px; text-align: left; }
+    .card { background: #ffffff0b; border: 1px solid #ffffff19; border-radius: 18px; padding: 25px; }
+    .card h3 { margin: 0 0 10px; }
+    .card p { margin: 0; font-size: 14px; }
+    footer { text-align: center; color: var(--muted); padding-top: 70px; font-size: 12px; }
+    dialog { max-width: min(92vw, 600px); width: 100%; background: #172238; color: white; border: 1px solid #ffffff30; padding: 0; border-radius: 22px; box-shadow: 0 30px 90px #000b; }
+    dialog::backdrop { background: #030711bd; backdrop-filter: blur(7px); }
+    .modal-body { padding: 34px; }
+    .modal-head {  display: flex;  justify-content: space-between;  gap: 20px;  align-items: flex-start;  position: sticky;  top: 0;  z-index: 10;  background: #172238;  padding: 12px 0;}
+    .modal-head h2 { margin: 0; font-size: 27px; }
+    .close { background: #ffffff16; border: 1px solid #ffffff24; border-radius: 50%; color: white; cursor: pointer; width: 36px; height: 36px; font-size: 24px; line-height: 1; }
+    .close:hover { background: #ffffff30; }
+    #modal-text { color: #c9d5e9; line-height: 1.8; white-space: pre-line; margin: 22px 0 0; font-size: 16px; }
+    @media (max-width: 700px) { .page { padding: 20px 16px 55px; } nav { gap: 14px; } .hero { margin-top: 48px; } .lead { font-size: 15px; } .cards { grid-template-columns: 1fr; } .circle { padding: 12px; } .circle .emoji { font-size: 23px; } .circle small { display: none; } .center { width: 83px; height: 83px; } .center strong { font-size: 12px; } .center span { font-size: 8px; } }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: .01ms !important; scroll-behavior: auto !important; } }
+  </style>
 </head>
-
 <body>
-
-  <header>
-    <nav>
-      <ul>
-        <li><a href=#home-page>HOME PAGE</a></li>
-        <li><a href=#management>MANAGEMENT</a></li>
-        <li><a href=#partnership>PARTNERSHIP</a></li>
-        <li><a href=#about-me>ABOUT ME</a></li>
-      <!--  <li>Kejvin Myrtaj Website</li> -->
-      </ul>
-    </nav>
-  </header>
-
-  <div class='page'>
-    <div id='home-page' class='section background-home-page'>
-      <p class='big-text'><b>INVESTI IN UN SITO WEB!</b></p>
-      <p class='big-text em-light'><b>LA PRESENZA ONLINE È FONDAMENTALE!</b></p>
-      <p class='big-text'><b>PORTA NUOVI CLIENTI!</b></p>
-    </div>
-
-    <div class='section background-management'>
-      <h1 id='management'>MANAGEMENT</h1>
-      <div class='container-management'>
-        <ul><br/>
-          <li><b>PLAN: stabilire gli obiettivi del sistema e i suoi
-            processi, e le risorse necessarie per fornire risultati in conformità
-            ai requisiti del cliente e alle politiche dell’organizzazione,
-            identificare e affrontare i rischi e le opportunità;</b></li>
-          <li><b>DO: attuare ciò che è stato pianificato;</b></li>
-          <li><b>CHECK: monitorare e (quando applicabile) misurare
-            i processi e i prodotti o servizi risultanti, a fronte delle politiche,
-            degli obiettivi, dei requisiti e delle attività pianificate, e riferire
-            sui risultati;</b></li>
-          <li><b>ACT: intraprendere azioni per migliorare le prestazioni,
-            per quanto necessario.</b></li>
-        </ul>
-      </div>
-    </div>
-
-    <div class='section background-partnership'>
-      <h1 id='partnership'>PARTNERSHIP</h1>
-      <div class='container-partnership'>
-      <!-- <br/> -->
-      <h1><p><b>AVERE UNO SVILUPPATORE SEMPRE A DISPOSIZIONE È PERFETTO!</b></p>
-
-      <p class='text-yellow'><b>IMPRESE, START UP E LIBERI PROFESSIONISTI HANNO SEMPRE UN COLLABORATORE
-      DI FIDUCIA CHE GESTISCE LA LORO PRESENZA NEL MONDO DEL DIGITALE!</b></p>
-
-      <p><b>COSA ASPETTI AD AVERNE UNO ANCHE TU!?</h1></b></p>
-      </div>
-    </div>
-
-    <div class='section background-about-me'>
-      <h1 id='about-me' class='text-grey'>ABOUT ME</h1>
-      <div class='container-about-me'>
-      <ul>
-        <li>Collaudatore di particolari meccanici di alta precisione tramite l’utilizzo dei seguenti strumenti di misura: macchine tridimensionali, profilometro, proiettore di profili e strumenti da banco.</li>
-        <li>Programmatore e operatore di macchine tridimensionali: Zeiss prismo 5 (Vast_3 assi_software Calypso, Gear e Curve) e Zeiss prismo 5 con retrofit Renishaw (Revo_5 assi_software Modus).</li>
-        <li>Redazione documenti FAI nel campo aeronautico.</li>
-        <li>Formatore di collaudatori neo-assunti e di operatori alle macchine utensili auto-controllori.</li>
-        <li>Organizzatore delle attività e del lavoro all’interno del reparto insieme al responsabile del reparto.</li>
-        <li>Redattore di istruzioni e moduli per semplificare l’apprendimento e lo svolgimento di attività lavorative (solo per annotazioni personali e per colleghi all’interno del reparto).</li>
-        <li>Competenze comunicative: tali competenze sono state migliorate durante la mia esperienza come co-responsabile di reparto e di formatore di operatori auto-controllori. Essere un esperto comunicatore è tassativo quando si opera in un’azienda dove è richiesto lo spirito della leadership e il problem solving. Spirito di squadra, onestà, praticità e creatività sono gli ingredienti fondamentali per la pianificazione di strategie di informazione che contribuiscono ad avere successo nel mondo del lavoro.</li>
-        <li>Competenze organizzative e gestionali: tali competenze sono state migliorate durante la mia esperienza di Collaudatore di particolari meccanici di alta precisione e di co-responsabile di reparto. Durante l’esperienza di collaudatore ho sempre organizzato il mio lavoro secondo al tipo e ai tempi delle attività da svolgere, in modo da sfruttare i tempi “morti” per portare avanti attività pianificate garantendo puntualità sui controlli da fare con le macchine tridimensionali. Per un giovane in crescita, l’organizzazione e la gestione sono le competenze gli danno la possibilità di mettersi in mostra e di competere con un gruppo di professionisti. Successi e premi contribuiscono a mantenere il desiderio di crescita ai giovani ambiziosi che non smettono mai di correre in un mondo in continua evoluzione.</li>
-        <li>Competenze professionali: conoscenza ISO 9001, ISO 9100, pacchetto office 365 e sviluppo web.</li>
-        <li>Contatto: kevinmirtai@gmail.com</li>
-      </ul>
-    </div>
-    </div>
-
+  <div class="page">
+    <header>
+      <div class="brand">KM<span>.</span> PORTFOLIO</div>
+      <nav aria-label="Navigazione principale"><a href="#ikigai">Ikigai</a><a href="#competenze">Competenze</a><a href="mailto:info@winasta.it">Contatti</a></nav>
+    </header>
+    <main>
+      <section class="hero" aria-labelledby="titolo">
+        <div class="eyebrow">Portfolio personale · Curriculum interattivo</div>
+        <!-- INSERIRE TESTO QUI: modifica il tuo nome e la frase principale -->
+        <h1>Ciao, sono <em>Kejvin Myrtaj.</em><br>Questo è il mio stile di vita.</h1>
+        <!-- INSERIRE TESTO QUI: descrizione iniziale -->
+        <p class="lead">Credo nella crescita continua, nella forza delle idee e nel valore del lavoro fatto con passione. Ti racconto chi sono partendo da ciò che mi guida.</p>
+      </section>
+      <p class="hint">Sposta il mouse su ogni cerchio e clicca per scoprire di più ↗</p>
+      <section id="ikigai" class="ikigai" aria-label="Il mio Ikigai: quattro aree interattive">
+        <button class="circle love" type="button" data-topic="love" aria-haspopup="dialog"><span class="content"><span class="emoji" aria-hidden="true">♥</span><strong>Ciò che amo</strong><small>Passioni</small></span></button>
+        <button class="circle skill" type="button" data-topic="skill" aria-haspopup="dialog"><span class="content"><span class="emoji" aria-hidden="true">✦</span><strong>Ciò in cui sono bravo</strong><small>Competenze</small></span></button>
+        <button class="circle world" type="button" data-topic="world" aria-haspopup="dialog"><span class="content"><span class="emoji" aria-hidden="true">◎</span><strong>Ciò di cui il mondo ha bisogno</strong><small>Contributo</small></span></button>
+        <button class="circle work" type="button" data-topic="work" aria-haspopup="dialog"><span class="content"><span class="emoji" aria-hidden="true">↗</span><strong>Ciò per cui posso essere pagato</strong><small>Professione</small></span></button>
+        <div class="center"><strong>IKIGAI</strong><span>La mia direzione</span></div>
+      </section>
+      <section id="competenze" class="section">
+        <span class="eyebrow">Il mio percorso</span>
+        <h2>Le mie aree professionali</h2>
+        <p>Esperienze diverse, una stessa voglia di migliorare e costruire.</p>
+        <div class="cards">
+          <article class="card"><h3>Metrologia</h3><!-- INSERIRE TESTO QUI: descrizione metrologia --><p>Controllo qualità, precisione, programmazione e miglioramento dei processi.</p></article>
+          <article class="card"><h3>Sviluppo software</h3><!-- INSERIRE TESTO QUI: descrizione sviluppo software --><p>Dai fogli di lavoro intelligenti alle applicazioni web per organizzare dati e attività.</p></article>
+          <article class="card"><h3>Imprenditorialità</h3><!-- INSERIRE TESTO QUI: descrizione imprenditorialità --><p>Progetti, strategie e iniziative con l'obiettivo di creare valore.</p></article>
+        </div>
+      </section>
+    </main>
+    <footer>© <span id="year"></span> · Portfolio personale · Creato con curiosità e determinazione</footer>
   </div>
 
-</body>
+  <dialog id="detail-modal" aria-labelledby="modal-title">
+    <div class="modal-body">
+      <div class="modal-head"><h2 id="modal-title"></h2><button class="close" id="close-modal" type="button" aria-label="Chiudi finestra">×</button></div>
+      <p id="modal-text"></p>
+    </div>
+  </dialog>
 
+  <script>
+    // ============================================================
+    // INSERIRE TESTO QUI: CONTENUTO DEI QUATTRO POPUP DELL'IKIGAI
+    // Cambia solamente il testo tra i segni ` ` (backtick).
+    // Puoi scrivere su più righe senza problemi.
+    // ============================================================
+    const dettagliIkigai = {
+      love: {
+        titolo: 'Ciò che amo',
+        testo: `Amo le persone, le relazioni autentiche e la possibilità di costruire qualcosa di significativo insieme agli altri.
+Mi entusiasma confrontarmi con persone ambiziose, appassionate della propria vita e desiderose di investire nel proprio futuro. Credo nella forza della collaborazione, nella condivisione delle conoscenze e nella capacità di sostenerci reciprocamente per raggiungere obiettivi comuni.
+Amo affrontare nuove sfide, approfondire le conoscenze necessarie per risolvere problemi e individuare soluzioni capaci di generare valore. Mi appassiona soprattutto creare connessioni tra le persone, valorizzandone le capacità e incoraggiandole a esprimere il proprio potenziale.
+I valori che guidano la mia vita sono l'amore, il rispetto e la giustizia. Credo che ogni persona abbia un valore immenso e meriti di essere trattata con dignità, cordialità e affetto. A volte basta un piccolo gesto per migliorare la giornata di qualcuno, e considero questa sensibilità una delle qualità più importanti nei rapporti umani.
+Trovo soddisfazione tanto nel raggiungimento dei miei obiettivi quanto nell'aiutare gli altri a realizzare i propri. Non considero il successo un traguardo esclusivamente individuale, ma anche un'opportunità per crescere insieme.
+Credo profondamente nel valore dell'educazione e nell'importanza di trasmettere alle nuove generazioni principi che favoriscano una società più rispettosa, giusta e solidale.
+Non inseguo l'idea di una giornata perfetta: credo che ogni giornata possa essere meravigliosa quando viene vissuta con entusiasmo e condivisa con le persone giuste.
+Guardo al futuro con fiducia, affidandomi a Dio senza sentire il bisogno di pianificare ogni esperienza della mia vita.
+Ciò che amo, in definitiva, è vivere intensamente, costruire relazioni sincere, crescere insieme agli altri e contribuire, anche attraverso i piccoli gesti, a rendere migliore la vita delle persone.
+`
+      },
+      skill: {
+        titolo: 'Ciò in cui sono bravo',
+        testo: `Amo le persone, le relazioni autentiche e la possibilità di costruire qualcosa di significativo insieme agli altri.
+Mi entusiasma confrontarmi con persone ambiziose, appassionate della propria vita e desiderose di investire nel proprio futuro. Credo nella forza della collaborazione, nella condivisione delle conoscenze e nella capacità di sostenerci reciprocamente per raggiungere obiettivi comuni.
+Amo affrontare nuove sfide, approfondire le conoscenze necessarie per risolvere problemi e individuare soluzioni capaci di generare valore. Mi appassiona soprattutto creare connessioni tra le persone, valorizzandone le capacità e incoraggiandole a esprimere il proprio potenziale.
+I valori che guidano la mia vita sono l'amore, il rispetto e la giustizia. Credo che ogni persona abbia un valore immenso e meriti di essere trattata con dignità, cordialità e affetto. A volte basta un piccolo gesto per migliorare la giornata di qualcuno, e considero questa sensibilità una delle qualità più importanti nei rapporti umani.
+Trovo soddisfazione tanto nel raggiungimento dei miei obiettivi quanto nell'aiutare gli altri a realizzare i propri. Non considero il successo un traguardo esclusivamente individuale, ma anche un'opportunità per crescere insieme.
+Credo profondamente nel valore dell'educazione e nell'importanza di trasmettere alle nuove generazioni principi che favoriscano una società più rispettosa, giusta e solidale.
+Non inseguo l'idea di una giornata perfetta: credo che ogni giornata possa essere meravigliosa quando viene vissuta con entusiasmo e condivisa con le persone giuste.
+Guardo al futuro con fiducia, affidandomi a Dio senza sentire il bisogno di pianificare ogni esperienza della mia vita.
+Ciò che amo, in definitiva, è vivere intensamente, costruire relazioni sincere, crescere insieme agli altri e contribuire, anche attraverso i piccoli gesti, a rendere migliore la vita delle persone.
+`
+      },
+      world: {
+        titolo: 'Ciò di cui il mondo ha bisogno',
+        testo: `Credo che il mondo abbia bisogno, prima di tutto, di amore, rispetto, giustizia e maggiore comprensione reciproca.
+Ogni persona porta con sé una storia, esperienze, capacità e talvolta difficoltà che possono influenzarne il comportamento. Per questo ritengo importante imparare a guardare oltre gli errori, cercando di comprenderne le cause senza rinunciare al senso di responsabilità.
+Aiutare qualcuno non significa giustificare ogni sua azione, ma offrirgli la possibilità di riconoscere i propri errori, comprenderne le conseguenze e trovare la strada per migliorare.
+Credo nel valore dell'educazione, della gentilezza e dell'affetto. Ogni individuo dovrebbe sentirsi rispettato, ascoltato e riconosciuto per il proprio valore, soprattutto nei momenti di difficoltà.
+Non sempre possiamo risolvere i problemi degli altri, ma possiamo contribuire a creare le condizioni affinché trovino la forza, gli strumenti e il sostegno necessari per affrontarli.
+Una cultura fondata sulla collaborazione
+Nel mondo professionale vorrei contribuire a diffondere una cultura organizzativa nella quale le persone non vengano giudicate esclusivamente per i propri errori, ma siano incoraggiate ad assumersi responsabilità e a partecipare attivamente alla ricerca di soluzioni.
+Ritengo che individuare le cause di un problema sia molto più utile che cercare qualcuno a cui attribuire ogni colpa.
+Un ambiente di lavoro sano dovrebbe valorizzare le competenze, favorire il confronto e trasformare le difficoltà in opportunità di apprendimento collettivo.
+Credo che il rapporto tra imprenditori e collaboratori debba fondarsi sull'ascolto, sulla comprensione reciproca e sul riconoscimento delle rispettive responsabilità.
+Comprendo quanto possa essere complesso dirigere un'impresa, affrontare rischi economici e garantire continuità a un'organizzazione. Allo stesso tempo, considero fondamentale tutelare la dignità, la salute e il benessere delle persone che contribuiscono quotidianamente al suo funzionamento.
+Il successo economico e quello umano non dovrebbero essere obiettivi contrapposti, ma dimensioni capaci di rafforzarsi reciprocamente.
+Un'organizzazione prospera davvero quando riesce a generare valore economico creando, allo stesso tempo, condizioni favorevoli alla crescita delle persone.
+Tecnologia e progresso al servizio delle persone
+Credo che la tecnologia, l'automazione e l'intelligenza artificiale possano offrire opportunità straordinarie per migliorare il modo in cui viviamo, lavoriamo e collaboriamo.
+La mia visione è quella di un progresso tecnologico capace di semplificare i processi, rendere le informazioni più accessibili, favorire la collaborazione e permettere alle persone di dedicare maggiori energie alle attività nelle quali possono esprimere il proprio valore.
+La tecnologia dovrebbe essere uno strumento per avvicinare le persone, non per allontanarle.
+Desidero contribuire allo sviluppo di soluzioni che favoriscano organizzazioni più efficienti, responsabili e consapevoli, nelle quali innovazione e benessere umano possano procedere insieme.
+Ritengo inoltre fondamentale che chi progetta e introduce nuove tecnologie sia consapevole delle conseguenze delle proprie decisioni e si assuma la responsabilità del loro utilizzo.
+Educazione, valori e futuro
+La mia visione della società è profondamente legata ai valori spirituali e morali nei quali credo.
+La fede in Dio rappresenta per me un riferimento importante, che orienta il mio desiderio di vivere secondo principi di amore, rispetto, giustizia e responsabilità verso il prossimo.
+Credo che l'educazione debba aiutare le persone non soltanto ad acquisire conoscenze, ma anche a sviluppare coscienza, sensibilità e capacità di distinguere ciò che costruisce da ciò che può provocare sofferenza.
+Immagino una società nella quale la collaborazione prevalga sull'ostilità, la solidarietà sull'indifferenza e il rispetto sulla violenza.
+So che non è possibile eliminare ogni difficoltà della condizione umana, ma credo che ciascuno possa contribuire a migliorare il mondo attraverso le proprie scelte e le proprie azioni quotidiane.
+Il contributo che desidero offrire
+Non pretendo di avere una soluzione per ogni problema, né penso che una sola persona possa cambiare il mondo.
+Credo, però, che ogni individuo possa generare un cambiamento positivo nella vita di qualcun altro.
+Attraverso il mio lavoro, le mie conoscenze e le mie relazioni desidero contribuire a risolvere problemi concreti, valorizzare le capacità delle persone e favorire opportunità di crescita condivisa.
+La soddisfazione più grande sarebbe sapere di aver aiutato qualcuno a ritrovare serenità, superare una difficoltà e costruire un futuro migliore.
+E ancora più bello sarebbe vedere quella stessa persona utilizzare ciò che ha ricevuto per aiutare, a sua volta, qualcun altro.
+Perché credo che il valore più grande che possiamo generare non sia soltanto ciò che realizziamo personalmente, ma anche il bene che, attraverso le nostre azioni, continuiamo a trasmettere agli altri.
+`
+      },
+      work: {
+        titolo: 'Ciò per cui posso essere pagato',
+        testo: `Credo che il valore di un professionista non dipenda esclusivamente dalle competenze che possiede, ma soprattutto dalla sua capacità di utilizzarle per comprendere le esigenze delle persone, risolvere problemi e generare risultati concreti.
+Nel corso della mia esperienza ho sviluppato competenze tecniche, organizzative e imprenditoriali che mi permettono di offrire servizi di consulenza in diversi ambiti: gestione e ottimizzazione dei processi aziendali, sviluppo di strumenti digitali, automazione delle attività, metrologia industriale, controllo qualità, comunicazione digitale e settore immobiliare.
+Il mio approccio parte da un principio fondamentale: prima di proporre una soluzione, bisogna comprendere il sistema nel quale dovrà essere applicata.
+Gestione aziendale, automazione e sviluppo digitale
+Mi occupo dell'analisi dei processi lavorativi e della progettazione di strumenti digitali personalizzati, con l'obiettivo di migliorare l'organizzazione, semplificare le attività e rendere le informazioni accessibili, attendibili e facilmente interpretabili.
+Attraverso le tecnologie Microsoft, lo sviluppo di applicazioni web e l'utilizzo dell'intelligenza artificiale come strumento di supporto, contribuisco alla realizzazione di sistemi informatici capaci di automatizzare le operazioni ripetitive, ridurre le inefficienze e migliorare il controllo delle attività aziendali.
+Un sistema digitale efficace deve permettere a chi dirige un'organizzazione di conoscere ciò che accade, comprendere le criticità e prendere decisioni basate su dati verificabili.
+Gli indicatori e gli obiettivi vengono definiti insieme alla direzione aziendale, affinché ogni soluzione risponda alle reali esigenze dell'organizzazione.
+Considero fondamentale anche la collaborazione: progetto soluzioni orientate alla condivisione delle informazioni, alla tracciabilità delle operazioni e al coordinamento delle attività, favorendo il lavoro di squadra anche tra professionisti che operano da luoghi differenti.
+Per i progetti più complessi, valorizzo il contributo di altri professionisti, integrando competenze specialistiche per raggiungere il risultato desiderato.
+<br><strong style="color: white; font-size: 20px; font-weight: 700;">Metrologia industriale e controllo qualità</strong>
+Metto a disposizione la mia esperienza nella metrologia industriale e nel controllo qualità della produzione, contribuendo alla prevenzione degli errori, alla verifica della conformità dei prodotti e al miglioramento dei processi produttivi.
+Le mie competenze comprendono la gestione delle attività di controllo, l'analisi delle problematiche di misurazione e il supporto nella scelta di strumenti, tecnologie e macchine di misura adeguati alle esigenze produttive.
+Il mio obiettivo è aiutare le aziende a sviluppare sistemi di controllo affidabili, ridurre le non conformità e migliorare la qualità attraverso procedure organizzate, dati attendibili e un utilizzo consapevole delle risorse disponibili.
+<br><strong style="color: white; font-size: 20px; font-weight: 700;">Organizzazione, collaborazione e leadership</strong>
+Credo che l'efficienza di un'organizzazione dipenda non soltanto dagli strumenti utilizzati, ma anche dalla qualità delle relazioni professionali.
+Per questo attribuisco grande importanza alla valorizzazione delle competenze, alla condivisione delle conoscenze e alla costruzione di ambienti di lavoro stimolanti.
+Mi interessa contribuire allo sviluppo di modelli organizzativi nei quali le persone possano collaborare efficacemente, assumersi responsabilità e partecipare attivamente al raggiungimento degli obiettivi comuni.
+La tecnologia deve sostenere il lavoro delle persone, non sostituire il valore della collaborazione umana.
+<br><strong style="color: white; font-size: 20px; font-weight: 700;">Social media management e creazione di contenuti</strong>
+Offro servizi dedicati alla comunicazione digitale, alla gestione dei social media e alla creazione di contenuti fotografici e video.
+Il mio approccio parte dalla comprensione dell'identità del cliente, della sua storia, dei suoi valori e degli obiettivi che desidera raggiungere.
+Attraverso contenuti mirati e strategie di comunicazione coerenti, intendo valorizzare le attività professionali, rafforzare la riconoscibilità del marchio e favorire nuove opportunità commerciali.
+Una comunicazione efficace non deve limitarsi a promuovere un prodotto o un servizio: deve raccontare una storia autentica, costruire fiducia e creare relazioni durature con il pubblico.
+<br><strong style="color: white; font-size: 20px; font-weight: 700;">Consulenza e investimenti immobiliari</strong><
+Nel settore immobiliare metto a disposizione le mie conoscenze per analizzare opportunità di investimento e sviluppare strategie orientate alla valorizzazione del capitale nel tempo.
+Il mio obiettivo è supportare investitori e clienti attraverso valutazioni economiche, analisi dei rischi e pianificazione delle operazioni, ricercando un equilibrio tra redditività, sostenibilità e tutela del patrimonio.
+Credo che ogni investimento debba essere affrontato con consapevolezza, considerando non soltanto il rendimento potenziale, ma anche i costi, i rischi e gli obiettivi di chi investe.
+La mia filosofia professionale
+Il mio obiettivo è contribuire alla serenità delle persone che si assumono la responsabilità di gestire un'impresa o investire il proprio capitale.
+Dirigere un'attività significa affrontare quotidianamente decisioni complesse, responsabilità economiche e situazioni impreviste.
+Credo che una buona consulenza debba aiutare a trasformare l'incertezza in consapevolezza, fornendo strumenti, informazioni e soluzioni che permettano di mantenere il controllo del proprio lavoro e pianificare il futuro con maggiore fiducia.
+Non considero necessario possedere personalmente ogni competenza: ritengo più importante comprendere le esigenze, individuare le risorse adeguate e collaborare con le persone giuste.
+Desidero costruire rapporti professionali basati sulla fiducia, sulla trasparenza e sulla condivisione degli obiettivi, contribuendo alla crescita delle attività con cui collaboro.
+Non voglio semplicemente offrire un servizio. Voglio creare valore, migliorare l'organizzazione del lavoro e aiutare le persone a guardare al futuro con maggiore serenità.
+`
+      }
+    };
+
+    const dialog = document.getElementById('detail-modal');
+    const modalTitle = document.getElementById('modal-title');
+    const modalText = document.getElementById('modal-text');
+
+    document.querySelectorAll('[data-topic]').forEach(button => {
+      button.addEventListener('click', () => {
+        const dettaglio = dettagliIkigai[button.dataset.topic];
+        modalTitle.textContent = dettaglio.titolo;
+        modalText.innerHTML = dettaglio.testo;
+        dialog.showModal();
+      });
+    });
+    document.getElementById('close-modal').addEventListener('click', () => dialog.close());
+    dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
 </html>
